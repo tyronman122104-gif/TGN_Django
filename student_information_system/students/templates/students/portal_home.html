@@ -1,0 +1,121 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Campus Hub | Information Systems{% endblock %}
+{% block body_class %}portal-home-page{% endblock %}
+{% block brand_name %}CAMPUS HUB{% endblock %}
+{% block header_note %}Your campus, organized{% endblock %}
+{% block exit_link %}{% endblock %}
+
+{% block content %}
+<div class="landing-page">
+    <header class="landing-nav">
+        <a class="landing-brand" href="{% url 'portal_home' %}" aria-label="Campus Hub home">
+            <span class="landing-brand-mark" aria-hidden="true">CH</span>
+            <span>Campus Hub</span>
+        </a>
+        <span class="landing-nav-note"><span class="status-dot"></span> INFORMATION SYSTEMS</span>
+    </header>
+
+    <div class="landing-main">
+        <section class="landing-hero" aria-labelledby="landing-title">
+            <div class="hero-copy">
+                <p class="landing-eyebrow"><span>ONE CAMPUS</span><span class="eyebrow-rule"></span><span>TWO DIRECTORIES</span></p>
+                <h1 id="landing-title">Good records.<br><em>Better campus.</em></h1>
+                <p class="hero-description">A simple home for the people who make our school what it is. Find a directory to get started.</p>
+                <a class="hero-link" href="#directories">Explore directories <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="art-orbit orbit-one"></div>
+                <div class="art-orbit orbit-two"></div>
+                <div class="art-sun"></div>
+                <div class="art-card card-back"><span class="art-card-label">CAMPUS / 02</span><span class="art-card-lines"></span></div>
+                <div class="art-card card-front"><span class="art-avatar">+</span><span class="art-card-title">People first.</span><span class="art-card-caption">Everything in its place.</span></div>
+                <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✳</span>
+            </div>
+        </section>
+
+        <section class="directory-section" id="directories" aria-labelledby="directory-title">
+            <div class="section-heading">
+                <div><p class="landing-eyebrow">CHOOSE YOUR SPACE</p><h2 id="directory-title">Where do you want to go?</h2></div>
+                <span class="section-count">01 — 02</span>
+            </div>
+            <nav class="directory-grid" aria-label="Campus directories">
+                <a class="directory-card students-card" href="{% url 'student_list' %}">
+                    <span class="directory-topline"><span class="directory-index">01 / STUDENTS</span><span class="directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 20a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 14a5 5 0 0 1 3.5 4.8"></path></svg></span></span>
+                    <span class="directory-card-copy"><strong>Student directory</strong><span>Browse and manage student records.</span></span>
+                    <span class="directory-bottom"><span>Open directory</span><span class="directory-arrow" aria-hidden="true">↗</span></span>
+                </a>
+                <a class="directory-card teachers-card" href="{% url 'teacher_list' %}">
+                    <span class="directory-topline"><span class="directory-index">02 / FACULTY</span><span class="directory-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9.5 12 5l9 4.5-9 4.5zM6.5 11.5v5c3.7 2.6 7.3 2.6 11 0v-5M21 10v6"></path></svg></span></span>
+                    <span class="directory-card-copy"><strong>Teacher directory</strong><span>Browse and manage faculty records.</span></span>
+                    <span class="directory-bottom"><span>Open directory</span><span class="directory-arrow" aria-hidden="true">↗</span></span>
+                </a>
+            </nav>
+        </section>
+
+        <footer class="landing-footer"><span>MADE FOR THE CAMPUS COMMUNITY</span><span>INFORMATION SYSTEMS <b>·</b> 2026</span><span>TGN_django @copyright.com</span></footer>
+    </div>
+</div>
+
+<style>
+    .portal-home-page { min-height: 100vh; background: #f4f2e9; color: #1d392f; }
+    .portal-home-page .site-header, .portal-home-page .site-footer { display: none; }
+    .portal-home-page main { margin: 0; padding: 0; }
+    .portal-home-page main > .container { width: 100%; max-width: none; padding: 0; }
+    .landing-page { min-height: 100vh; overflow: hidden; }
+    .landing-nav { display: flex; min-height: 78px; align-items: center; justify-content: space-between; padding: 0 max(6vw, calc((100vw - 1240px) / 2)); border-bottom: 1px solid #dedfd3; }
+    .landing-brand { display: inline-flex; align-items: center; gap: .75rem; color: #1d392f; font-size: 1rem; font-weight: 800; letter-spacing: -.03em; text-decoration: none; }
+    .landing-brand-mark { display: grid; width: 2.4rem; height: 2.4rem; place-items: center; border-radius: 50%; background: #d7e96b; color: #1d392f; font-size: .67rem; font-weight: 900; letter-spacing: -.04em; }
+    .landing-nav-note, .landing-footer { color: #68756a; font-size: .65rem; font-weight: 800; letter-spacing: .14em; }
+    .status-dot { display: inline-block; width: .45rem; height: .45rem; margin-right: .45rem; border-radius: 50%; background: #9aae47; vertical-align: 1px; }
+    .landing-main { width: min(1120px, 88vw); margin: 0 auto; }
+    .landing-hero { position: relative; display: grid; min-height: 450px; grid-template-columns: 1fr .8fr; align-items: center; border-bottom: 1px solid #dedfd3; }
+    .hero-copy { position: relative; z-index: 1; padding: 4rem 0; }
+    .landing-eyebrow { display: flex; align-items: center; gap: .75rem; margin: 0 0 1.25rem; color: #68756a; font-size: .65rem; font-weight: 800; letter-spacing: .14em; }
+    .eyebrow-rule { width: 2rem; height: 1px; background: #a4b27d; }
+    .hero-copy h1 { margin: 0; color: #1d392f; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.5rem, 7.2vw, 6.3rem); font-weight: 500; line-height: .94; letter-spacing: -.065em; }
+    .hero-copy h1 em { color: #55735a; font-weight: 500; }
+    .hero-description { max-width: 390px; margin: 1.5rem 0 1.3rem; color: #68756a; font-size: 1rem; line-height: 1.7; }
+    .hero-link { display: inline-flex; align-items: center; gap: .7rem; color: #1d392f; font-size: .85rem; font-weight: 750; text-decoration: none; }
+    .hero-link span { display: grid; width: 1.7rem; height: 1.7rem; place-items: center; border: 1px solid #bfc8b8; border-radius: 50%; transition: transform .2s ease; }
+    .hero-link:hover span { transform: translateY(3px); }
+    .hero-art { position: relative; min-height: 370px; }
+    .art-sun { position: absolute; top: 50%; left: 53%; width: 220px; height: 220px; transform: translate(-50%, -50%); border-radius: 50%; background: #dce9a0; }
+    .art-orbit { position: absolute; top: 50%; left: 53%; width: 330px; height: 200px; transform: translate(-50%, -50%) rotate(-35deg); border: 1px solid #a6b28f; border-radius: 50%; }
+    .orbit-two { width: 390px; height: 255px; transform: translate(-50%, -50%) rotate(40deg); border-color: #ccd1b9; }
+    .art-card { position: absolute; display: flex; flex-direction: column; justify-content: space-between; width: 205px; height: 140px; padding: 1rem; box-shadow: 0 18px 35px rgb(29 57 47 / 12%); }
+    .card-back { top: 21%; left: 15%; transform: rotate(-9deg); background: #597763; color: #f7f5e9; }
+    .card-front { right: 8%; bottom: 17%; transform: rotate(7deg); background: #fffdf5; color: #1d392f; }
+    .art-card-label, .art-card-caption { font-size: .55rem; font-weight: 800; letter-spacing: .12em; }
+    .art-card-lines { width: 75%; height: 28px; border-top: 1px solid rgb(255 255 255 / 40%); border-bottom: 1px solid rgb(255 255 255 / 40%); }
+    .art-avatar { display: grid; width: 1.8rem; height: 1.8rem; place-items: center; border-radius: 50%; background: #d7e96b; font-size: 1.1rem; }
+    .art-card-title { font-family: Georgia, serif; font-size: 1.2rem; }
+    .art-card-caption { color: #68756a; }
+    .art-spark { position: absolute; color: #b88c4b; font-size: 1.4rem; }
+    .spark-one { top: 23%; right: 15%; }.spark-two { bottom: 24%; left: 13%; font-size: 1rem; }
+    .directory-section { padding: 2.6rem 0 3.2rem; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; }
+    .section-heading .landing-eyebrow { margin-bottom: .55rem; color: #8a7650; }
+    .section-heading h2 { margin: 0; color: #1d392f; font-family: Georgia, serif; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 500; letter-spacing: -.045em; }
+    .section-count { padding-bottom: .3rem; color: #899187; font-size: .68rem; font-weight: 800; letter-spacing: .12em; }
+    .directory-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .directory-card { display: flex; min-height: 220px; flex-direction: column; justify-content: space-between; padding: 1.35rem 1.5rem; border: 1px solid #d9ded1; background: #fffdf6; color: #1d392f; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .directory-card:hover { transform: translateY(-4px); border-color: #9dad79; box-shadow: 0 14px 30px rgb(29 57 47 / 8%); color: #1d392f; }
+    .directory-topline, .directory-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .directory-index { color: #748071; font-size: .63rem; font-weight: 800; letter-spacing: .14em; }
+    .directory-icon { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 50%; background: #e8eddb; color: #3f6a51; }
+    .directory-icon svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
+    .teachers-card .directory-icon { background: #f1e7d1; color: #8a6836; }
+    .directory-card-copy { display: grid; gap: .35rem; }
+    .directory-card-copy strong { font-family: Georgia, serif; font-size: 1.7rem; font-weight: 500; letter-spacing: -.04em; }
+    .directory-card-copy span { color: #68756a; font-size: .85rem; }
+    .directory-bottom { padding-top: .9rem; border-top: 1px solid #e6e7dd; color: #526550; font-size: .72rem; font-weight: 800; letter-spacing: .04em; }
+    .directory-arrow { font-size: 1.1rem; transition: transform .2s ease; }
+    .directory-card:hover .directory-arrow { transform: translate(3px, -3px); }
+    .landing-footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1.3rem 0 1.7rem; border-top: 1px solid #dedfd3; font-size: .58rem; }
+    .landing-footer b { padding: 0 .3rem; color: #9aae47; }
+    @media (max-width: 720px) { .landing-nav { padding: 0 6vw; } .landing-main { width: 88vw; } .landing-hero { min-height: 0; grid-template-columns: 1fr; } .hero-copy { padding: 3.2rem 0 1rem; } .hero-copy h1 { font-size: clamp(3.4rem, 13vw, 5rem); } .hero-art { min-height: 300px; margin-top: -1rem; } .art-sun { width: 180px; height: 180px; } .art-orbit { width: 290px; height: 175px; } .orbit-two { width: 330px; height: 220px; } .card-back { left: 18%; }.card-front { right: 14%; } }
+    @media (max-width: 500px) { .landing-nav-note { font-size: .54rem; letter-spacing: .08em; } .landing-brand { font-size: .92rem; } .landing-brand-mark { width: 2.1rem; height: 2.1rem; } .hero-copy { padding-top: 2.7rem; } .landing-eyebrow { font-size: .57rem; gap: .5rem; } .hero-description { font-size: .92rem; } .directory-grid { grid-template-columns: 1fr; } .directory-card { min-height: 195px; } .section-heading h2 { max-width: 250px; } .section-count { font-size: .58rem; } .landing-footer { flex-direction: column; font-size: .55rem; } }
+    @media (prefers-reduced-motion: reduce) { .directory-card, .hero-link span, .directory-arrow { transition: none; } }
+</style>
+{% endblock %}
